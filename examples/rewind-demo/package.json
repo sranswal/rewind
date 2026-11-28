@@ -1,0 +1,13 @@
+{
+  "name": "rewind-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated Node.js + SQLite inventory demo for Rewind multi-resource recovery.",
+  "scripts": {
+    "seed": "node scripts/seed.mjs",
+    "status": "node src/app.mjs",
+    "verify": "node src/app.mjs --verify",
+    "break": "node scripts/break.mjs"
+  }
+}

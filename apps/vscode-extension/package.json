@@ -1,0 +1,394 @@
+{
+  "name": "rewind-vscode",
+  "displayName": "Rewind",
+  "description": "Git remembers your code. Rewind remembers your workspace.",
+  "version": "0.2.0",
+  "publisher": "rewind-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rewind-dev/rewind"
+  },
+  "keywords": [
+    "checkpoint",
+    "recovery",
+    "ai-agent",
+    "mcp",
+    "graftcode",
+    "sqlite"
+  ],
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "SCM Providers"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "rewind",
+          "title": "Rewind",
+          "icon": "media/rewind-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "rewind": [
+        {
+          "id": "rewind.timeline",
+          "name": "Workspace Timeline"
+        },
+        {
+          "id": "rewind.resources",
+          "name": "Protected Resources",
+          "when": "rewind.initialized"
+        },
+        {
+          "id": "rewind.agentConnection",
+          "name": "AI Agent Connection"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "rewind.timeline",
+        "contents": "Your workspace deserves a safety net.\n\nRewind complements Git with local recovery checkpoints without touching your Git history.\n\n[Initialize Rewind](command:rewind.initialize)",
+        "when": "workspaceTrusted && !rewind.initialized"
+      },
+      {
+        "view": "rewind.timeline",
+        "contents": "Trust this workspace to enable Rewind local recovery checkpoints.",
+        "when": "!workspaceTrusted"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rewind.initialize",
+        "title": "Rewind: Initialize Workspace",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "rewind.createCheckpoint",
+        "title": "Rewind: Create Checkpoint",
+        "icon": "$(add)"
+      },
+      {
+        "command": "rewind.pauseAutoCheckpoints",
+        "title": "Rewind: Pause Automatic Checkpoints",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "rewind.resumeAutoCheckpoints",
+        "title": "Rewind: Resume Automatic Checkpoints",
+        "icon": "$(play)"
+      },
+      {
+        "command": "rewind.refreshTimeline",
+        "title": "Rewind: Refresh Timeline",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "rewind.inspectCheckpoint",
+        "title": "Rewind: Inspect Checkpoint"
+      },
+      {
+        "command": "rewind.compareWithCurrent",
+        "title": "Rewind: Compare with Current Workspace",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "rewind.restoreCheckpoint",
+        "title": "Rewind: Restore Checkpoint",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "rewind.restoreSelectedFiles",
+        "title": "Rewind: Restore Selected Files",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "rewind.reviewPendingRestoreRequests",
+        "title": "Rewind: Review Agent Restore Requests",
+        "icon": "$(bell)"
+      },
+      {
+        "command": "rewind.addResource",
+        "title": "Rewind: Add Resource",
+        "icon": "$(add)"
+      },
+      {
+        "command": "rewind.registerSqliteDatabase",
+        "title": "Rewind: Register SQLite Database",
+        "icon": "$(database)"
+      },
+      {
+        "command": "rewind.removeResource",
+        "title": "Rewind: Remove Resource",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "rewind.inspectResource",
+        "title": "Rewind: Inspect Resource"
+      },
+      {
+        "command": "rewind.createLightCheckpoint",
+        "title": "Rewind: Create Light Checkpoint",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "rewind.createDeepCheckpoint",
+        "title": "Rewind: Create Deep Checkpoint",
+        "icon": "$(layers)"
+      },
+      {
+        "command": "rewind.registerPostgresDatabase",
+        "title": "Rewind: Register PostgreSQL Database",
+        "icon": "$(database)"
+      },
+      {
+        "command": "rewind.registerNeonDatabase",
+        "title": "Rewind: Register Neon Database",
+        "icon": "$(cloud)"
+      },
+      {
+        "command": "rewind.testResourceConnection",
+        "title": "Rewind: Test Resource Connection",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "rewind.updateResourceCredentials",
+        "title": "Rewind: Update Resource Credentials",
+        "icon": "$(key)"
+      },
+      {
+        "command": "rewind.inspectCloudRecovery",
+        "title": "Rewind: Inspect Cloud Recovery",
+        "icon": "$(info)"
+      },
+      {
+        "command": "rewind.restoreToIsolatedTarget",
+        "title": "Rewind: Restore to Isolated Target",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "rewind.configureGatewayKey",
+        "title": "Rewind: Configure GraftCode Project Key",
+        "icon": "$(key)"
+      },
+      {
+        "command": "rewind.clearGatewayKey",
+        "title": "Rewind: Clear GraftCode Project Key",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "rewind.startGateway",
+        "title": "Rewind: Start GraftCode Gateway",
+        "icon": "$(play)"
+      },
+      {
+        "command": "rewind.stopGateway",
+        "title": "Rewind: Stop GraftCode Gateway",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "rewind.restartGateway",
+        "title": "Rewind: Restart GraftCode Gateway",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "rewind.showGatewayStatus",
+        "title": "Rewind: Show Gateway Status",
+        "icon": "$(info)"
+      },
+      {
+        "command": "rewind.openGraftcodeVision",
+        "title": "Rewind: Open GraftCode Vision",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "rewind.copyMcpConfig",
+        "title": "Rewind: Copy MCP Configuration",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "rewind.connectAiAgent",
+        "title": "Rewind: Connect an AI Agent",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "rewind.copyAgentInstructions",
+        "title": "Rewind: Copy Agent Safety Instructions",
+        "icon": "$(book)"
+      },
+      {
+        "command": "rewind.switchDatabaseConnection",
+        "title": "Rewind: Switch Application Database Connection",
+        "icon": "$(plug)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "rewind.createCheckpoint",
+          "when": "view == rewind.timeline && rewind.initialized",
+          "group": "navigation"
+        },
+        {
+          "command": "rewind.pauseAutoCheckpoints",
+          "when": "view == rewind.timeline && rewind.initialized && !rewind.autoPaused",
+          "group": "navigation"
+        },
+        {
+          "command": "rewind.resumeAutoCheckpoints",
+          "when": "view == rewind.timeline && rewind.initialized && rewind.autoPaused",
+          "group": "navigation"
+        },
+        {
+          "command": "rewind.refreshTimeline",
+          "when": "view == rewind.timeline",
+          "group": "navigation"
+        },
+        {
+          "command": "rewind.addResource",
+          "when": "view == rewind.resources && rewind.initialized",
+          "group": "navigation"
+        },
+        {
+          "command": "rewind.startGateway",
+          "when": "view == rewind.agentConnection",
+          "group": "navigation"
+        },
+        {
+          "command": "rewind.stopGateway",
+          "when": "view == rewind.agentConnection",
+          "group": "navigation"
+        },
+        {
+          "command": "rewind.connectAiAgent",
+          "when": "view == rewind.agentConnection",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "rewind.compareWithCurrent",
+          "when": "view == rewind.timeline && viewItem == rewind.checkpoint",
+          "group": "1_compare"
+        },
+        {
+          "command": "rewind.restoreCheckpoint",
+          "when": "view == rewind.timeline && viewItem == rewind.checkpoint",
+          "group": "2_restore"
+        },
+        {
+          "command": "rewind.restoreSelectedFiles",
+          "when": "view == rewind.timeline && viewItem == rewind.checkpoint",
+          "group": "2_restore"
+        },
+        {
+          "command": "rewind.inspectCheckpoint",
+          "when": "view == rewind.timeline && viewItem == rewind.checkpoint",
+          "group": "3_inspect"
+        },
+        {
+          "command": "rewind.inspectResource",
+          "when": "view == rewind.resources && (viewItem == rewind.resource || viewItem == rewind.filesystemResource)",
+          "group": "1_inspect"
+        },
+        {
+          "command": "rewind.testResourceConnection",
+          "when": "view == rewind.resources && viewItem == rewind.resource",
+          "group": "2_manage"
+        },
+        {
+          "command": "rewind.updateResourceCredentials",
+          "when": "view == rewind.resources && viewItem == rewind.resource",
+          "group": "2_manage"
+        },
+        {
+          "command": "rewind.removeResource",
+          "when": "view == rewind.resources && viewItem == rewind.resource",
+          "group": "3_remove"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Rewind",
+      "properties": {
+        "rewind.autoCheckpoint.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic minor checkpoints from saved filesystem changes."
+        },
+        "rewind.autoCheckpoint.quietPeriodSeconds": {
+          "type": "number",
+          "default": 15,
+          "minimum": 2,
+          "maximum": 600,
+          "description": "Seconds of quiet after the last eligible file change before creating an automatic checkpoint."
+        },
+        "rewind.autoCheckpoint.maxDirtyIntervalSeconds": {
+          "type": "number",
+          "default": 120,
+          "minimum": 10,
+          "maximum": 3600,
+          "description": "Maximum seconds between the first dirty change and an automatic checkpoint."
+        },
+        "rewind.exclusions.additionalPatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional gitignore-style exclusion patterns for Rewind checkpoints."
+        },
+        "rewind.gateway.binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional explicit path to the GraftCode Gateway executable (gg.exe)."
+        },
+        "rewind.gateway.port": {
+          "type": "number",
+          "default": 18080,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "GraftCode Gateway WebSocket/Vision/MCP port."
+        },
+        "rewind.gateway.httpPort": {
+          "type": "number",
+          "default": 18081,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "GraftCode Gateway secondary HTTP port."
+        },
+        "rewind.gateway.enableDbMcp": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable database MCP operations when Gateway localhost firewall rule is verified."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@rewind/adapters": "workspace:*",
+    "@rewind/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

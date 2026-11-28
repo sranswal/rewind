@@ -1,0 +1,6 @@
+{
+  "name": "rewind-demo-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo workspace for manually testing the Rewind VS Code extension."
+}

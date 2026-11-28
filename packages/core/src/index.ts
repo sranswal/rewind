@@ -1,0 +1,117 @@
+export {
+  claimCheckpointRequestRecord,
+  createCheckpointRequestRecord,
+  listCheckpointRequestRecords,
+  loadCheckpointRequestRecord,
+  saveCheckpointRequestRecord,
+  validateCheckpointRequestId,
+  type CheckpointRequestStatus,
+  type DeepCheckpointRequest,
+} from './checkpointRequests.js';
+export {
+  applyEnvKeySwitch,
+  previewEnvKeySwitch,
+  type EnvSwitchPreview,
+} from './connectionSwitch.js';
+export {
+  buildCredentialRef,
+  InMemoryCredentialProvider,
+  redactSecrets,
+  type CredentialProvider,
+} from './credentials.js';
+export {
+  RewindEngine,
+  validateCheckpointId,
+  validateResourceId,
+  validateWorkspaceId,
+  type AuthorizedWorkspaceEntry,
+  type CreateCheckpointOptions,
+  type InitializeWorkspaceOptions,
+  type ListCheckpointsOptions,
+  type PreviewRestoreOptions,
+  type RegisterResourceInput,
+  type RewindEngineOptions,
+  type WorkspaceStorageStats,
+} from './engine.js';
+export { ExclusionMatcher } from './exclusions.js';
+export { inspectGitState, type ObservedGitState } from './gitMilestones.js';
+export {
+  computeWorkspaceId,
+  getDefaultStorageRoot,
+  getWorkspaceStoragePath,
+  resolveCanonicalWorkspacePath,
+} from './identity.js';
+export type {
+  AdapterContext,
+  Checkpoint,
+  CheckpointCoverage,
+  CheckpointDiff,
+  CheckpointKind,
+  CheckpointStatus,
+  CheckpointSummary,
+  CheckpointTrigger,
+  CloudProviderType,
+  CloudRestoreExecutionOptions,
+  CloudSnapshotMetadata,
+  DatabaseRestoreAction,
+  DatabaseSnapshotMetadata,
+  DatabaseTableInfo,
+  DeepCheckpointReport,
+  FileEntry,
+  FileManifest,
+  GitContext,
+  ModifiedFileDiff,
+  RecoveryPolicy,
+  RegisteredResourceConfig,
+  ResourceAdapter,
+  ResourceJournalStatus,
+  ResourceRestoreOutcome,
+  ResourceRestorePreview,
+  ResourceSnapshot,
+  ResourceSnapshotStatus,
+  ResourceType,
+  ResourceValidationResult,
+  RestoreAction,
+  RestoreActionType,
+  RestoreJournalEntry,
+  RestorePlan,
+  RestoreRequest,
+  RestoreRequestStatus,
+  RestoreResult,
+  SkippedFile,
+  SkippedFileReason,
+  Workspace,
+  WorkspaceIndex,
+} from './models.js';
+export {
+  buildRestorePlan,
+  computePlanFingerprint,
+  executeRestorePlan,
+  StaleRestorePlanError,
+  UnsafeRestorePathError,
+  validateRelativeRestorePath,
+  verifyRestoreOnDisk,
+} from './restore.js';
+export {
+  createRestoreRequestRecord,
+  listRestoreRequestRecords,
+  loadRestoreRequestRecord,
+  saveRestoreRequestRecord,
+  validateRestoreRequestId,
+} from './restoreRequests.js';
+export {
+  CheckpointScheduler,
+  generateDeterministicLabel,
+  type CheckpointSchedulerOptions,
+  type SchedulerChangeKind,
+  type SchedulerStateSnapshot,
+  type TrackedChange,
+} from './scheduler.js';
+export {
+  captureFilesystemSnapshot,
+  detectGitContext,
+  isPathInsideRoot,
+  scanWorkspaceFiles,
+  toPosixPath,
+  type WorkspaceScanResult,
+} from './snapshotter.js';
