@@ -11,6 +11,7 @@
     <img src="https://img.shields.io/badge/Node.js-%3E%3D%2020.0.0-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
     <img src="https://img.shields.io/badge/GraftCode%20MCP-13%20Tools-5eead4?style=flat-square&labelColor=18312c" alt="GraftCode MCP" />
     <img src="https://img.shields.io/badge/Tests-41%20Passing-2ea44f?style=flat-square" alt="Tests: 41 Passing" />
+    <a href="https://youtu.be/TGmZpLvWcFA"><img src="https://img.shields.io/badge/Demo-Watch%20on%20YouTube-ff0000?style=flat-square&logo=youtube&logoColor=white" alt="Watch Demo on YouTube" /></a>
   </p>
 
   <p>
@@ -21,6 +22,13 @@
     <a href="#graftcode-mcp--ai-agents">GraftCode MCP</a> &bull;
     <a href="docs/ARCHITECTURE.md">Architecture</a> &bull;
     <a href="CONTRIBUTING.md">Contributing</a>
+  </p>
+
+  <p>
+    <a href="https://youtu.be/TGmZpLvWcFA">
+      <img src="docs/assets/social-preview.png" alt="Rewind — Watch Demo on YouTube" width="720" />
+    </a><br/>
+    <sub>Click the banner above to <a href="https://youtu.be/TGmZpLvWcFA">watch the Rewind demo on YouTube</a>.</sub>
   </p>
 </div>
 
