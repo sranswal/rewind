@@ -51,6 +51,16 @@
 
 ---
 
+## Screenshots
+
+| Workspace Timeline &amp; Protected Resources | Automatic Checkpoints After AI Edits |
+| :---: | :---: |
+| <img src="docs/assets/02-initial-workspace-timeline.png" alt="Initial Workspace Timeline and Protected Resources" width="440" /> | <img src="docs/assets/04-automatic-checkpoints-and-protected-resources.png" alt="Automatic Light Checkpoints After AI Edits" width="440" /> |
+| **Restore Confirmation Modal** | **Application Restored** |
+| <img src="docs/assets/08-rewind-restore-confirmation.png" alt="Rewind Restore Confirmation Modal" width="440" /> | <img src="docs/assets/10-mob-gameplay-after-restore.png" alt="Application Running After Restoration" width="440" /> |
+
+---
+
 ## How It Works
 
 ### Checkpoint & Recovery Flow
