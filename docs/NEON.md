@@ -1,4 +1,4 @@
-# Rewind — Neon Serverless Postgres Integration
+# Rewind - Neon Serverless Postgres Integration
 
 ## Recovery Strategy
 

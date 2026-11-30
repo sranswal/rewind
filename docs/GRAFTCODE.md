@@ -1,6 +1,6 @@
-# Rewind — GraftCode Gateway & MCP Integration
+# Rewind - GraftCode Gateway & MCP Integration
 
-This document covers the native **GraftCode Gateway** integration for **Rewind**. Rewind uses GraftCode directly (`RewindGatewayService` static methods)—it does not implement a custom MCP server or protocol wrapper.
+This document covers the native **GraftCode Gateway** integration for **Rewind**. Rewind uses GraftCode directly (`RewindGatewayService` static methods)-it does not implement a custom MCP server or protocol wrapper.
 
 ## Verified Environment & Prerequisites
 

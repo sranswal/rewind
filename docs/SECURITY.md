@@ -1,4 +1,4 @@
-# Rewind — Security Model & Gateway Hardening
+# Rewind - Security Model & Gateway Hardening
 
 ## Threat Model & Boundaries
 

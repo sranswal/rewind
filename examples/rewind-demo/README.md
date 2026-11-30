@@ -4,10 +4,10 @@ An isolated Node.js + SQLite (WAL mode) inventory application demonstrating coor
 
 ## Scripts
 
-- `node scripts/seed.mjs` — Initialize `data/inventory.db` with 3 synthetic inventory items in WAL mode.
-- `node src/app.mjs` — Display current inventory state.
-- `node src/app.mjs --verify` — Verify expected schema and records (`VERIFICATION PASSED`).
-- `node scripts/break.mjs` — Simulate a breaking schema migration and source-code change.
+- `node scripts/seed.mjs` - Initialize `data/inventory.db` with 3 synthetic inventory items in WAL mode.
+- `node src/app.mjs` - Display current inventory state.
+- `node src/app.mjs --verify` - Verify expected schema and records (`VERIFICATION PASSED`).
+- `node scripts/break.mjs` - Simulate a breaking schema migration and source-code change.
 
 ## Reproducible Multi-Resource Recovery Sequence
 

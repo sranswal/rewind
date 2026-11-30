@@ -1,4 +1,4 @@
-# Rewind — AI Agent Safety Instructions (Optional Guidance)
+# Rewind - AI Agent Safety Instructions (Optional Guidance)
 
 > **Note:** These instructions are guidance for AI coding agents working with Rewind via MCP. They do not replace Rewind's built-in authorization, path validation, or human-approval safeguards.
 

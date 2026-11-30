@@ -22,6 +22,10 @@
     <a href="docs/ARCHITECTURE.md">Architecture</a> &bull;
     <a href="CONTRIBUTING.md">Contributing</a>
   </p>
+
+  <p>
+    <img src="docs/assets/social-preview.png" alt="Rewind — Git remembers your code. Rewind remembers your workspace." width="720" />
+  </p>
 </div>
 
 ---
@@ -118,7 +122,7 @@ code --install-extension releases/rewind-vscode-0.2.0.vsix
 
 1. Open a project folder in VS Code and **trust the workspace**.
 2. Click the **Rewind** icon in the Activity Bar and select **Initialize Rewind** (or run **Rewind: Initialize Workspace**).
-3. Edit and save files—Rewind automatically creates debounced minor checkpoints in **Workspace Timeline**.
+3. Edit and save files-Rewind automatically creates debounced minor checkpoints in **Workspace Timeline**.
 4. *(Optional)* Run **Rewind: Register SQLite Database** and select a local `.db` file, then run **Rewind: Create Deep Checkpoint**.
 5. Right-click any checkpoint to **Compare with Current Workspace**, **Restore Checkpoint**, or **Restore Selected Files**.
 6. Try the reproducible SQLite recovery demo in [examples/rewind-demo/README.md](examples/rewind-demo/README.md):
@@ -155,7 +159,19 @@ VERIFICATION PASSED
 
 ## GraftCode MCP & AI Agents
 
-Rewind uses **GraftCode** natively (`packages/graftcode/src/index.ts` exports `RewindGatewayService` as plain static methods)—no custom MCP server or protocol wrapper is used.
+Rewind uses **GraftCode** natively-no custom MCP server, JSON-RPC handler, or protocol wrapper is implemented.
+
+### What Rewind Uses from GraftCode
+
+| GraftCode Component | How Rewind Uses It |
+| :--- | :--- |
+| **GraftCode Gateway (`gg.exe` v1.5.1+)** | Spawned and lifecycle-managed by `GatewayManager` (`--runtime nodejs --modules <receiver>`) |
+| **Native TypeScript Method Discovery** | Introspects `RewindGatewayService` static methods and `index.d.ts` to auto-generate **13 MCP tools** |
+| **Streamable HTTP MCP Endpoint (`/mcp`)** | Exposes Rewind's tools at `http://127.0.0.1:18080/mcp` for Antigravity, Cursor, Claude Code, and Copilot |
+| **GraftCode Vision UI** | Served at `http://localhost:18080` and linked directly from VS Code (**Rewind: Open GraftCode Vision**) |
+| **`GC_PROJECT_KEY`** | Stored in `vscode.SecretStorage` and passed to `gg.exe` at launch without writing to disk |
+
+### Setup
 
 1. Run **Rewind: Configure GraftCode Project Key** in VS Code to store `GC_PROJECT_KEY` in `vscode.SecretStorage`.
 2. In **AI Agent Connection**, click **Start Gateway** to launch `gg.exe` against the extension's bundled `graftcode-receiver`.
@@ -236,7 +252,7 @@ Pop-Location
 
 ## Contributing and License
 
-Contributions are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, testing, and pull request guidelines.
+Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, testing, and pull request guidelines.
 
 Rewind is licensed under the [MIT License](LICENSE).
 

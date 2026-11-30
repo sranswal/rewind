@@ -1,11 +1,11 @@
-# Rewind — Product Overview
+# Rewind - Product Overview
 
 **Git remembers your code. Rewind remembers your workspace.**  
 *Build fearlessly. Rewind safely.*
 
 ## Problem Statement
 
-Modern software development—especially alongside AI coding agents—modifies far more than Git-tracked source files. Developers routinely lose work in:
+Modern software development-especially alongside AI coding agents-modifies far more than Git-tracked source files. Developers routinely lose work in:
 - Intermediate edits and experiments between Git commits
 - Eligible untracked files and local scratch configurations
 - Local SQLite databases altered by migrations or agent refactors

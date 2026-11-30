@@ -1668,7 +1668,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
           );
         } else {
           void vscode.window.showWarningMessage(
-            `Gateway state: ${snap.state}${snap.lastError ? ` — ${snap.lastError}` : ''}`,
+            `Gateway state: ${snap.state}${snap.lastError ? ` - ${snap.lastError}` : ''}`,
           );
         }
       } catch (error) {

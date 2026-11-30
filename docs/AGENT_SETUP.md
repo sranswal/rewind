@@ -1,4 +1,4 @@
-# Rewind — AI Agent Setup Guide
+# Rewind - AI Agent Setup Guide
 
 Rewind exposes native MCP tools via **GraftCode Gateway** using Streamable HTTP (`/mcp`).
 

@@ -3,7 +3,7 @@
 **Git remembers your code. Rewind remembers your workspace.**  
 *Build fearlessly. Rewind safely.*
 
-Rewind is a local-first checkpoint and recovery extension for VS Code and AI coding agents. It complements Git by capturing automatic filesystem checkpoints, coordinated SQLite database backups, and safe, human-approved restorations—without modifying your Git history.
+Rewind is a local-first checkpoint and recovery extension for VS Code and AI coding agents. It complements Git by capturing automatic filesystem checkpoints, coordinated SQLite database backups, and safe, human-approved restorations-without modifying your Git history.
 
 ## Key Features
 

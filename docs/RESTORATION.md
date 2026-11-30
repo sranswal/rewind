@@ -1,4 +1,4 @@
-# Rewind — Safe Restoration Architecture
+# Rewind - Safe Restoration Architecture
 
 Rewind's restoration engine is implemented inside `@rewind/core` ([restore.ts](../packages/core/src/restore.ts)) with zero VS Code API dependencies, ensuring consistent safety checks across the VS Code extension and automated tests.
 

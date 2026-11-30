@@ -1,4 +1,4 @@
-# Rewind — Generic PostgreSQL & Supabase Compatibility
+# Rewind - Generic PostgreSQL & Supabase Compatibility
 
 ## Prerequisites
 

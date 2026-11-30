@@ -1,4 +1,4 @@
-# Rewind — Multi-Resource Architecture & SQLite Recovery
+# Rewind - Multi-Resource Architecture & SQLite Recovery
 
 ## Light vs. Deep Checkpoints
 

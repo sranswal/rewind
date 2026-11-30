@@ -1,4 +1,4 @@
-# Rewind — Architecture
+# Rewind - Architecture
 
 ## Monorepo Layout
 
