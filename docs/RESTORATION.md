@@ -12,6 +12,27 @@ Rewind's restoration engine is implemented inside `@rewind/core` ([restore.ts](.
 
 ## Pre-Restore Safety Checkpoints & Undo
 
+```mermaid
+sequenceDiagram
+    participant Caller as VS Code / User
+    participant Engine as RewindEngine
+    participant Disk as Workspace &amp; SQLite DB
+    participant Store as ~/.rewind Store
+
+    Caller->>Engine: previewRestore(checkpointId)
+    Engine-->>Caller: RestorePlan + planFingerprint
+    Caller->>Engine: applyRestore(plan, { approved: true })
+    Engine->>Disk: Revalidate expectedCurrentHashes
+    alt Disk changed since preview
+        Engine-->>Caller: Throw StaleRestorePlanError
+    else Disk matches preview
+        Engine->>Store: Create pre-restore safety checkpoint
+        Engine->>Disk: Atomic file writes + SQLite backup()
+        Engine->>Disk: verifyRestore() (SHA-256 + integrity_check)
+        Engine->>Store: Write restore journal &amp; post-restore checkpoint
+    end
+```
+
 Before modifying any workspace file or registered database, `applyRestore` (which requires `{ approved: true }`):
 - Revalidates `expectedCurrentHashes` against current disk state; if any affected file changed since preview, throws `StaleRestorePlanError`.
 - Validates every target path and parent directory on disk against symlink or junction escapes.

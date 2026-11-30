@@ -18,6 +18,14 @@ This document covers the native **GraftCode Gateway** integration for **Rewind**
 
 ## Runtime & Bundled Receiver
 
+```mermaid
+flowchart LR
+    Secrets["vscode.SecretStorage<br/>(GC_PROJECT_KEY)"] -->|Env var at spawn| GW["GatewayManager"]
+    FW["Windows Firewall Rule<br/>(18080,18081 Block Inbound)"] -->|Verified by netsh| GW
+    GW -->|Spawns in ~/.rewind/gateway| GG["gg.exe v1.5.1+"]
+    GG -->|Loads ESM + .d.ts| Rec["Bundled graftcode-receiver<br/>(13 static methods)"]
+```
+
 - **Source package**: `packages/graftcode` (`name: "rewind-graftcode"`, `"main": "./dist/index.js"`, `"types": "./dist/index.d.ts"`).
 - **Packaged VSIX receiver**: `apps/vscode-extension/esbuild.mjs` bundles `packages/graftcode/src/index.ts` into `graftcode-receiver/` inside the VSIX (`package.json`, `dist/index.js`, `dist/index.d.ts`) with zero external workspace dependencies.
 - **Gateway working directory**: The extension launches `gg.exe` with `cwd` set to `~/.rewind/gateway` (or `$REWIND_HOME/gateway`) so Gateway cache files (`.graftcode/`) are never written into the read-only extension installation folder.

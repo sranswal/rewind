@@ -2,6 +2,17 @@
 
 ## Light vs. Deep Checkpoints
 
+```mermaid
+flowchart LR
+    Cp["Create Checkpoint"] --> Cov{"Coverage"}
+    Cov -->|Light| FS["FilesystemAdapter<br/>(Excludes registered DBs &amp; sidecars)"]
+    Cov -->|Deep| FS2["FilesystemAdapter"]
+    Cov -->|Deep| DB["SqliteAdapter<br/>(node:sqlite online backup + integrity_check)"]
+    FS --> Result["Checkpoint (complete / partial)"]
+    FS2 --> Result
+    DB --> Result
+```
+
 - **Light Checkpoints** (`coverage: 'light'`): Capture eligible workspace files and configuration. Automatic minor checkpoints, Git milestones, and Light manual/agent checkpoints use Light coverage.
 - **Deep Checkpoints** (`coverage: 'deep'`): Capture eligible workspace files **plus** explicitly registered resources (such as SQLite databases), producing per-resource capture timestamps, status, and a `DeepCheckpointReport`.
 - **Partial Checkpoints**: If any eligible file or registered resource fails to capture, the checkpoint is marked `status: 'partial'` rather than `complete`.
