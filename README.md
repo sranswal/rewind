@@ -22,10 +22,6 @@
     <a href="docs/ARCHITECTURE.md">Architecture</a> &bull;
     <a href="CONTRIBUTING.md">Contributing</a>
   </p>
-
-  <p>
-    <img src="docs/assets/social-preview.png" alt="Rewind — Git remembers your code. Rewind remembers your workspace." width="720" />
-  </p>
 </div>
 
 ---
